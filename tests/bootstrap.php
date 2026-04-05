@@ -1,4 +1,5 @@
 <?php
+
 /**
  * PHPUnit bootstrap for Beacon WordPress plugin tests.
  *
@@ -16,7 +17,7 @@ if (! defined('BEACON_STATUS_VERSION')) {
 }
 
 if (! defined('BEACON_STATUS_PATH')) {
-    define('BEACON_STATUS_PATH', dirname(__DIR__) . '/');
+    define('BEACON_STATUS_PATH', dirname(__DIR__).'/');
 }
 
 if (! defined('BEACON_STATUS_URL')) {
@@ -54,6 +55,7 @@ $wp_test_remote_response = null;
 function get_option(string $key, $default = false)
 {
     global $wp_test_options;
+
     return array_key_exists($key, $wp_test_options) ? $wp_test_options[$key] : $default;
 }
 
@@ -61,6 +63,7 @@ function update_option(string $key, $value): bool
 {
     global $wp_test_options;
     $wp_test_options[$key] = $value;
+
     return true;
 }
 
@@ -71,6 +74,7 @@ function update_option(string $key, $value): bool
 function get_transient(string $key)
 {
     global $wp_test_transients;
+
     return array_key_exists($key, $wp_test_transients) ? $wp_test_transients[$key] : false;
 }
 
@@ -78,6 +82,7 @@ function set_transient(string $key, $value, int $expiration = 0): bool
 {
     global $wp_test_transients;
     $wp_test_transients[$key] = $value;
+
     return true;
 }
 
@@ -85,6 +90,7 @@ function delete_transient(string $key): bool
 {
     global $wp_test_transients;
     unset($wp_test_transients[$key]);
+
     return true;
 }
 
@@ -98,6 +104,7 @@ function wp_remote_get(string $url, array $args = [])
     if ($wp_test_remote_response !== null) {
         return $wp_test_remote_response;
     }
+
     // Default: simulate a WP_Error
     return new WP_Error('http_request_failed', 'Stubbed failure');
 }
@@ -107,6 +114,7 @@ function wp_remote_retrieve_response_code($response): int
     if (is_wp_error($response)) {
         return 0;
     }
+
     return $response['response']['code'] ?? 0;
 }
 
@@ -115,6 +123,7 @@ function wp_remote_retrieve_body($response): string
     if (is_wp_error($response)) {
         return '';
     }
+
     return $response['body'] ?? '';
 }
 
@@ -127,6 +136,7 @@ function is_wp_error($thing): bool
 class WP_Error
 {
     protected array $errors = [];
+
     protected array $error_data = [];
 
     public function __construct(string $code = '', string $message = '', $data = '')
@@ -142,6 +152,7 @@ class WP_Error
     public function get_error_message(): string
     {
         $first = reset($this->errors);
+
         return $first ? $first[0] : '';
     }
 }
@@ -230,6 +241,7 @@ function shortcode_atts(array $defaults, $atts, string $shortcode = ''): array
     foreach ($defaults as $name => $default) {
         $out[$name] = array_key_exists($name, $atts) ? $atts[$name] : $default;
     }
+
     return $out;
 }
 
@@ -285,7 +297,7 @@ function do_settings_sections(string $page): void
 
 function submit_button(string $text = 'Save Changes'): void
 {
-    echo '<input type="submit" value="' . esc_attr($text) . '" />';
+    echo '<input type="submit" value="'.esc_attr($text).'" />';
 }
 
 function current_user_can(string $capability): bool
@@ -300,7 +312,7 @@ function get_admin_page_title(): string
 
 function admin_url(string $path = ''): string
 {
-    return 'https://example.com/wp-admin/' . ltrim($path, '/');
+    return 'https://example.com/wp-admin/'.ltrim($path, '/');
 }
 
 function checked($helper, $current = true, bool $echo = true): string
@@ -309,6 +321,7 @@ function checked($helper, $current = true, bool $echo = true): string
     if ($echo) {
         echo $result;
     }
+
     return $result;
 }
 
@@ -318,6 +331,7 @@ function selected($helper, $current = true, bool $echo = true): string
     if ($echo) {
         echo $result;
     }
+
     return $result;
 }
 
@@ -344,12 +358,12 @@ function rest_sanitize_boolean($value): bool
 
 function plugin_dir_path(string $file): string
 {
-    return dirname($file) . '/';
+    return dirname($file).'/';
 }
 
 function plugin_dir_url(string $file): string
 {
-    return 'https://example.com/wp-content/plugins/' . basename(dirname($file)) . '/';
+    return 'https://example.com/wp-content/plugins/'.basename(dirname($file)).'/';
 }
 
 // ---------------------------------------------------------------------------
@@ -359,7 +373,7 @@ function plugin_dir_url(string $file): string
 function beacon_tests_reset_state(): void
 {
     global $wp_test_options, $wp_test_transients, $wp_test_shortcodes,
-           $wp_test_enqueued_styles, $wp_test_remote_response;
+    $wp_test_enqueued_styles, $wp_test_remote_response;
 
     $wp_test_options = [];
     $wp_test_transients = [];
@@ -372,7 +386,7 @@ function beacon_tests_reset_state(): void
 // Load plugin classes
 // ---------------------------------------------------------------------------
 
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-api.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-admin.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-shortcode.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-widget.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-api.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-admin.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-shortcode.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-widget.php';
