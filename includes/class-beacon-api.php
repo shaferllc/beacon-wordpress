@@ -1,14 +1,12 @@
 <?php
+
 /**
  * Beacon API client with transient caching.
- *
- * @package Beacon_Status
  */
-
 defined('ABSPATH') || exit;
 
-class Beacon_Api {
-
+class Beacon_Api
+{
     /**
      * Transient key for cached status response.
      */
@@ -24,19 +22,18 @@ class Beacon_Api {
      *
      * Returns the decoded JSON response as an associative array,
      * or null on failure.
-     *
-     * @return array|null
      */
-    public static function get_status(): ?array {
+    public static function get_status(): ?array
+    {
         $cached = get_transient(self::CACHE_KEY);
 
-        if (false !== $cached) {
+        if ($cached !== false) {
             return $cached;
         }
 
-        $base_url  = get_option('beacon_base_url', 'https://app.beaconstatus.com');
+        $base_url = get_option('beacon_base_url', 'https://app.beaconstatus.com');
         $workspace = get_option('beacon_workspace_slug', '');
-        $page      = get_option('beacon_page_slug', '');
+        $page = get_option('beacon_page_slug', '');
 
         if (empty($workspace) || empty($page)) {
             return null;
@@ -62,14 +59,14 @@ class Beacon_Api {
 
         $code = wp_remote_retrieve_response_code($response);
 
-        if (200 !== $code) {
+        if ($code !== 200) {
             return null;
         }
 
         $body = wp_remote_retrieve_body($response);
         $data = json_decode($body, true);
 
-        if (!is_array($data)) {
+        if (! is_array($data)) {
             return null;
         }
 
@@ -80,10 +77,9 @@ class Beacon_Api {
 
     /**
      * Clear the cached status response.
-     *
-     * @return void
      */
-    public static function clear_cache(): void {
+    public static function clear_cache(): void
+    {
         delete_transient(self::CACHE_KEY);
     }
 }

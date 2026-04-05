@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Plugin Name: Beacon Status
  * Plugin URI: https://github.com/beacon-status/wordpress
@@ -8,17 +9,16 @@
  * License: MIT
  * Text Domain: beacon-status
  */
-
 defined('ABSPATH') || exit;
 
 define('BEACON_STATUS_VERSION', '0.1.0');
 define('BEACON_STATUS_PATH', plugin_dir_path(__FILE__));
 define('BEACON_STATUS_URL', plugin_dir_url(__FILE__));
 
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-api.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-admin.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-shortcode.php';
-require_once BEACON_STATUS_PATH . 'includes/class-beacon-widget.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-api.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-admin.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-shortcode.php';
+require_once BEACON_STATUS_PATH.'includes/class-beacon-widget.php';
 
 // Initialize
 add_action('init', function () {
